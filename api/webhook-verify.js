@@ -56,6 +56,7 @@ module.exports = async function handler(req, res) {
 
   // 2. Replay protection — reject anything we've already seen
   if (seenNonces.has(nonce)) {
+    console.log('REPLAY DETECTED', { nonce, timestamp });
     return res.status(409).json({ error: 'Duplicate request (replay detected)' });
   }
 
@@ -91,7 +92,7 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'Invalid JSON body' });
   }
 
-  console.log('Verified webhook received:', payload);
+  console.log('NEW WEBHOOK ACCEPTED', { nonce, timestamp, payload });
 
   return res.status(200).json({ received: true });
 };
