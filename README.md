@@ -143,8 +143,14 @@ processes.
 
 ## What I Learned
 
-(fill in)
+I learned how to build an event-driven service using RabbitMQ. I learned how producers, queues, and workers communicate asynchronously, and how message acknowledgements prevent messages from being lost if a worker fails.
+
+I also learned the importance of shared state between processes. Using a shared JSON file allowed the worker and API to access the same inventory data instead of maintaining separate memory copies.
 
 ## Problems Encountered
 
-(fill in)
+One problem encountered was that using an in-memory JavaScript object for inventory state did not work because the worker and API run as separate processes. Each process had its own copy of the data.
+
+This was fixed by moving inventory state into a shared inventoryData.json file.
+
+Another issue was configuring GitHub authentication and merging the existing repository history, which was resolved by using a personal access token and merging the remote changes.
